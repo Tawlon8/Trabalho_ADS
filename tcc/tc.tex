@@ -1,0 +1,142 @@
+\documentclass[versao=digital]{tc_ifto}
+
+\author{Tawlon Lucas Roseno}
+\title{UNIA: sistema web para acompanhar e medir a evolução de alunos da educação especial com base no Plano Educacional Individualizado}
+\curso{Tecnologia em Análise e Desenvolvimento de Sistemas}
+
+\data{2026}
+\ano{2026}
+\local{Colinas do Tocantins}
+\uf{TO}
+
+\instituicao{Instituto Federal do Tocantins Campus Colinas do Tocantins}
+\tipotrabalho{Trabalho de Conclusão de Curso}
+
+\orientador{Dr. Ronneesley Moura Teles}
+\orientadorInstituicao{Instituto Federal do Tocantins Campus Colinas do Tocantins}
+
+\primeiroMembroBanca{Esp. Matheus Nunes dos Santos}
+\primeiroMembroBancaInstituicao{Instituto Federal do Tocantins Campus Colinas do Tocantins}
+
+\segundoMembroBanca{Lic. Tecnólogo Leonardo Xavier Brito}
+\segundoMembroBancaInstituicao{Instituto Federal do Tocantins Campus Colinas do Tocantins}
+
+\dataDefesa{}
+
+% Texto da folha de rosto e da folha de aprovação (o do modelo, com o coorientador)
+\preambulo{Trabalho de curso apresentado ao curso de Tecnologia em Análise e Desenvolvimento de Sistemas do Instituto Federal do Tocantins – Campus Colinas do Tocantins, como requisito parcial para a obtenção do título de tecnólogo em Análise e Desenvolvimento de Sistemas, sob orientação do Prof. Dr. Ronneesley Moura Teles e coorientação do Me. Laercio Pontin Junior.}
+
+% Depois da aprovação: gerar a ficha em https://si.ifto.edu.br/fichacatalografica/
+%\fichaCatalografica{./documentos_externos/ficha_catalografica.pdf}
+%\folhaAprovacaoAssinada{./documentos_assinados/folha_aprovacao.pdf}
+
+\configurarInformacoesPDF
+
+\usetikzlibrary{shapes,arrows}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{mathtools}
+\usepackage{xurl}          % endereços longos das referências quebram na margem
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}   % evita linhas além da margem (códigos da BNCC, nomes de código)
+
+% ---------------------------------------------------------------------------
+% Quadros e gráficos: contador e lista próprios (sem \newfloat, que o pacote
+% float, carregado pelo rmt.sty, define com outra sintaxe)
+% ---------------------------------------------------------------------------
+\newcommand{\quadroname}{Quadro}
+\newcommand{\listofquadrosname}{Lista de quadros}
+\newlistof{listofquadros}{loq}{\listofquadrosname}
+\newlistentry{quadro}{loq}{0}
+\renewcommand{\cftquadroname}{\quadroname\space}
+\renewcommand*{\cftquadroaftersnum}{\hfill\textendash\hfill}
+
+\newcommand{\graficoname}{Gráfico}
+\newcommand{\listofgraficosname}{Lista de gráficos}
+\newlistof{listofgraficos}{lgf}{\listofgraficosname}
+\newlistentry{grafico}{lgf}{0}
+\renewcommand{\cftgraficoname}{\graficoname\space}
+\renewcommand*{\cftgraficoaftersnum}{\hfill\textendash\hfill}
+
+\makeatletter
+\@ifundefined{c@quadro}{\newcounter{quadro}}{}
+\@ifundefined{c@grafico}{\newcounter{grafico}}{}
+\def\ext@quadro{loq}
+\def\ext@grafico{lgf}
+\makeatother
+
+% Quadro curto ou gráfico: flutua como as figuras (na mesma fila, então a ordem se mantém)
+\newenvironment{blocoIFTO}{\begin{figure}[htbp]\centering}{\end{figure}}
+
+% Figuras e quadros ficam onde são citados; se não couberem, vão para o alto da página
+% seguinte e o texto preenche o espaço, sem deixar meia página em branco.
+% flafter: nunca aparecem antes do parágrafo que os cita.
+\usepackage{flafter}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\makeatletter
+\setlength{\@fptop}{0pt}            % página só de figuras: começa no alto
+\setlength{\@fpsep}{\floatsep}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+\counterwithout{equation}{chapter}
+
+\addto\captionsbrazil{\renewcommand{\listfigurename}{Lista de figuras}}
+
+% ---------------------------------------------------------------------------
+% Quadros que passam de uma página (longtable): legenda na primeira linha,
+% cabeçalho repetido e fonte na última linha
+% ---------------------------------------------------------------------------
+\newlength{\largtab}
+\makeatletter
+\newcommand{\legenda}[2]{%
+  \refstepcounter{#1}%
+  \addcontentsline{\csname ext@#1\endcsname}{#1}{\protect\numberline{\csname the#1\endcsname}{\ignorespaces #2}}%
+  {\centering\csname #1name\endcsname~\csname the#1\endcsname~\textendash~#2\par}}
+\makeatother
+\newcommand{\legendatab}[4]{\multicolumn{#4}{@{}c@{}}{\parbox{\linewidth}{\normalsize\legenda{#1}{#2}\label{#3}\vspace{4pt}}}}
+\newcommand{\fontetab}[2]{\multicolumn{#1}{@{}c@{}}{\parbox{\linewidth}{\vspace{4pt}\centering\footnotesize Fonte: #2}}}
+\newenvironment{tabelaIFTO}
+  {\par\addtocounter{table}{-1}\SingleSpacing\footnotesize\setlength{\extrarowheight}{2pt}%
+   \setlength{\LTpre}{0.5\baselineskip}\setlength{\LTpost}{0.5\baselineskip}}
+  {\par}
+
+% Referências escritas no padrão ABNT, com o mesmo título e espaçamento do modelo
+\newcommand{\referencias}{%
+  \renewcommand{\printchaptertitle}[1]{\chaptitlefont\centering\MakeUppercase{##1}}%
+  \chapter*{Referências}
+  \addcontentsline{toc}{chapter}{REFERÊNCIAS}
+  \SingleSpacing\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{\onelineskip}}
+
+\providecommand{\sin}{} \renewcommand{\sin}{\hspace{2pt}\textrm{sen}}
+\providecommand{\tan}{} \renewcommand{\tan}{\hspace{2pt}\textrm{tg}}
+\providecommand{\coth}{} \renewcommand{\coth}{\hspace{2pt}\textrm{cotg}}
+
+\begin{document}
+	\input{./preambulo/preambulo.tex}
+
+	%Início da parte textual
+	\textual
+
+	\input{./capitulos/introducao.tex}
+	\input{./capitulos/fundamentacao_teorica.tex}
+	\input{./capitulos/metodologia.tex}
+	\input{./capitulos/sistema_unia.tex}
+	\input{./capitulos/resultados_discussao.tex}
+	\input{./capitulos/consideracoes_finais.tex}
+
+	%Início da parte pós-textual
+	\postextual
+	{\input{./referencias.tex}\par}
+
+	%Apêndices
+	\apendices
+	\input{./capitulos/apendice_a.tex}
+	\input{./capitulos/apendice_b.tex}
+\end{document}

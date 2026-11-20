@@ -1,0 +1,45 @@
+\pretextual
+
+\imprimircapa
+
+\imprimirfolhaderosto*
+
+%\imprimirFichaCatalografica
+
+\imprimirFolhaAprovacao
+
+% Dedicatória, agradecimentos e epígrafe são opcionais: para usar, preencha o arquivo e tire o %
+%\input{./preambulo/dedicatoria.tex}
+%\input{./preambulo/agradecimentos.tex}
+%\input{./preambulo/epigrafe.tex}
+
+\input{./preambulo/resumo_lingua_vernacula.tex}
+
+\input{./preambulo/resumo_lingua_estrangeira.tex}
+
+%Lista de figuras
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+\cleardoublepage
+
+%Lista de gráficos
+\pdfbookmark[0]{\listofgraficosname}{lgf}
+\listofgraficos*
+\cleardoublepage
+
+%Lista de quadros
+\pdfbookmark[0]{\listofquadrosname}{loq}
+\listofquadros*
+\cleardoublepage
+
+%Lista de tabelas
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+\cleardoublepage
+
+\input{./preambulo/siglas.tex} %Lista de siglas
+
+%Sumário
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
